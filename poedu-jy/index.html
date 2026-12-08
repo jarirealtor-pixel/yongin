@@ -215,7 +215,7 @@ section h2 em{color:var(--acc)}
 .gtxpill{background:linear-gradient(90deg,#f1dca4,#d8b46a)}
 .top .call{background:var(--acc);box-shadow:0 0 0 2px rgba(216,180,106,.45)}
 footer{border-top:3px solid var(--gold)}
-@media (prefers-reduced-motion:reduce){.flakes,.sky svg,.bulb{animation:none}.flakes{display:none}}
+@media (prefers-reduced-motion:reduce){.sky svg,.bulb{animation:none}.flakes i{animation-duration:22s!important}}
 </style>
 <style id="ph-css">.ph{margin-top:16px}.ph img{display:block;width:100%;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.08)}.ph figcaption{font-size:11px;color:var(--mut,#7a7a7a);margin-top:6px;line-height:1.45}.ph .cap{font-size:13px;font-weight:900;color:var(--ink,#123326);margin-bottom:6px}.phg{display:grid;grid-template-columns:1.25fr 1fr;gap:6px;margin-top:6px}.phg img{border-radius:10px;width:100%;height:100%;object-fit:cover;display:block}.phg .big{grid-row:span 2}.b3{display:grid;gap:8px;margin-top:14px}.b3 div{background:#f7f4ef;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5}.b3 b{display:block;color:var(--ink,#123326);font-size:15.5px}.infobtn{display:block;margin-top:14px;padding:13px 14px;border-radius:12px;background:#fff;color:#123326;font-weight:900;text-align:center;text-decoration:none;font-size:15px}</style></head>
 <body>
@@ -550,10 +550,10 @@ document.querySelectorAll("form.lead").forEach(f=>{
 });
 </script>
 <script>
-(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-["flakes","flakes2"].forEach(function(id,k){var b=document.getElementById(id);if(!b)return;var n=k?22:34;
-for(var i=0;i<n;i++){var f=document.createElement("i"),z=1.5+Math.random()*3.5;f.style.width=f.style.height=z+"px";f.style.left=Math.random()*100+"%";
-f.style.opacity=(.35+Math.random()*.6).toFixed(2);f.style.setProperty("--dx",(Math.random()*60-30).toFixed(0)+"px");
+(function(){
+["flakes","flakes2"].forEach(function(id,k){var b=document.getElementById(id);if(!b)return;var n=k?26:42;
+for(var i=0;i<n;i++){var f=document.createElement("i"),z=2+Math.random()*4;f.style.width=f.style.height=z+"px";f.style.left=Math.random()*100+"%";
+f.style.opacity=(.5+Math.random()*.5).toFixed(2);f.style.setProperty("--dx",(Math.random()*60-30).toFixed(0)+"px");
 f.style.animationDuration=(7+Math.random()*9).toFixed(1)+"s";f.style.animationDelay=(-Math.random()*14).toFixed(1)+"s";b.appendChild(f);}});})();
 </script>
 </body>
