@@ -19,6 +19,7 @@
 <meta property="og:description" content="84타입 6억대 · 계약금 5% · 6개월 후 전매 · GTX-D 제5차 국가철도망 계획(안) 반영">
 <meta name="theme-color" content="#1d4d3a">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/600-italic.css">
 <style>
 :root{--ink:#1d4d3a;--ink2:#163d2e;--acc:#c8453b;--acc2:#f3c35b;--mint:#2e8b57;--bg:#fbf6ef;--line:#eadfd2;--mut:#6b6258}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -178,6 +179,43 @@ table.ov{width:100%;border-collapse:collapse;margin-top:16px;font-size:14.5px}
 .ihero .cta .t{background:#fff;color:var(--ink)}
 .mapbox{margin-top:16px}.mapcap{font-size:13px;font-weight:900;color:var(--ink);margin-bottom:6px}.mapbox svg{border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.06)}.gtxpill{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding:11px 14px;border-radius:12px;background:#f3c35b;color:#123326;font-weight:900;font-size:14.5px;text-decoration:none}.gtxpill b{flex:none;white-space:nowrap;font-size:13px}
 .gtx{margin-top:16px;border:2px solid var(--ink);border-radius:16px;padding:16px;background:#f3f8f5}.gtx .gtag{display:inline-block;font-size:11.5px;font-weight:900;color:#fff;background:var(--acc);border-radius:999px;padding:3px 10px}.gtx>b{display:block;font-size:18px;color:var(--ink);margin-top:8px;letter-spacing:-.03em}.gtx p{font-size:14px;color:#33413a;margin-top:6px}.gtx em{font-style:normal;font-weight:800;color:var(--ink)}.gtx ul{margin:8px 0 0 18px;font-size:14px;color:var(--ink);font-weight:700}.gtx .gnote{font-size:11.5px;color:var(--mut);margin-top:10px;line-height:1.5}
+
+/* ── Christmas ── */
+:root{--gold:#d8b46a;--gold2:#f1dca4}
+.xfont{font-family:"Cormorant Garamond","Noto Serif KR",Georgia,serif;font-style:italic;font-weight:600}
+.ihero{position:relative;overflow:hidden;background:radial-gradient(90% 60% at 80% 0%,#2c6a4f 0%,#163d2e 55%,#0e271d 100%)}
+.ihero .wrap{position:relative;z-index:2}
+.flakes{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.flakes i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.85;filter:blur(.3px);animation:snowfall linear infinite}
+@keyframes snowfall{0%{transform:translate3d(0,-10px,0)}100%{transform:translate3d(var(--dx),640px,0)}}
+.garl{position:relative;height:30px;margin:0 -18px 4px;overflow:hidden}
+.garl svg{width:100%;height:30px;display:block}
+.bulb{animation:glow 2.4s ease-in-out infinite}
+.bulb:nth-child(2n){animation-delay:1.2s}
+@keyframes glow{50%{opacity:.35}}
+.mx{display:flex;align-items:center;gap:10px;margin:6px 0 2px;color:var(--gold2)}
+.mx .xfont{font-size:27px;line-height:1;letter-spacing:.01em;background:linear-gradient(180deg,#fbeec8,#d8b46a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mx .ln{flex:1;height:1px;background:linear-gradient(90deg,rgba(216,180,106,.7),transparent)}
+.sky{position:relative;height:74px;margin-top:2px}
+.sky svg{position:absolute;left:0;top:0;width:250px;height:74px;animation:fly 14s ease-in-out infinite}
+@keyframes fly{0%{transform:translate(0,8px)}50%{transform:translate(100px,-2px)}100%{transform:translate(0,8px)}}
+.moon{position:absolute;right:4px;top:2px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8e3,#e9d39c 70%);box-shadow:0 0 28px rgba(241,220,164,.55)}
+.ihero .xmas{background:transparent;border:1px solid var(--gold);color:var(--gold2);letter-spacing:.12em;font-size:11.5px}
+.ihero h1 em{color:var(--gold2)}
+.kv div{border-color:rgba(216,180,106,.35)}
+.ey::before{content:"❄ ";color:var(--gold)}
+section h2 em{color:var(--acc)}
+.final{position:relative;overflow:hidden;background:linear-gradient(180deg,#163d2e,#0e271d)}
+.final .wrap{position:relative;z-index:2}
+.final .ey{color:var(--gold2)!important}
+.pines{display:block;width:100%;height:64px;margin-top:22px}
+.xcard{margin:0 0 14px;padding:14px 16px;border-radius:14px;border:1px solid rgba(216,180,106,.55);background:rgba(255,255,255,.04);color:#f1e7cf;text-align:center}
+.xcard .xfont{font-size:19px;color:var(--gold2);display:block}
+.xcard small{display:block;font-size:12.5px;color:#cfdccf;margin-top:2px}
+.gtxpill{background:linear-gradient(90deg,#f1dca4,#d8b46a)}
+.top .call{background:var(--acc);box-shadow:0 0 0 2px rgba(216,180,106,.45)}
+footer{border-top:3px solid var(--gold)}
+@media (prefers-reduced-motion:reduce){.flakes,.sky svg,.bulb{animation:none}.flakes{display:none}}
 </style>
 <style id="ph-css">.ph{margin-top:16px}.ph img{display:block;width:100%;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.08)}.ph figcaption{font-size:11px;color:var(--mut,#7a7a7a);margin-top:6px;line-height:1.45}.ph .cap{font-size:13px;font-weight:900;color:var(--ink,#123326);margin-bottom:6px}.phg{display:grid;grid-template-columns:1.25fr 1fr;gap:6px;margin-top:6px}.phg img{border-radius:10px;width:100%;height:100%;object-fit:cover;display:block}.phg .big{grid-row:span 2}.b3{display:grid;gap:8px;margin-top:14px}.b3 div{background:#f7f4ef;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5}.b3 b{display:block;color:var(--ink,#123326);font-size:15.5px}.infobtn{display:block;margin-top:14px;padding:13px 14px;border-radius:12px;background:#fff;color:#123326;font-weight:900;text-align:center;text-decoration:none;font-size:15px}</style></head>
 <body>
@@ -190,8 +228,28 @@ table.ov{width:100%;border-collapse:collapse;margin-top:16px;font-size:14.5px}
   <a href="#complex" class="on">단지안내</a><a href="#overview">사업개요</a><!--PH:tab--><a href="#big3">BIG3 특화</a><a href="#plan">평면도</a><a href="#location">입지·GTX-D</a><a href="#terms">분양조건</a><a href="#consult">상담신청</a>
 </div></nav>
 
-<section class="ihero" id="complex"><div class="wrap">
-  <span class="xmas">단지안내</span>
+<section class="ihero" id="complex"><div class="flakes" id="flakes" aria-hidden="true"></div><div class="wrap">
+  <div class="garl" aria-hidden="true"><svg viewBox="0 0 400 30" preserveAspectRatio="none"><path d="M0 6 Q50 24 100 8 T200 8 T300 8 T400 6" stroke="#d8b46a" stroke-width="1.2" fill="none" opacity=".8"/><circle class="bulb" cx="12" cy="11.0" r="3.4" fill="#f1dca4"/><circle class="bulb" cx="38" cy="18.0" r="3.4" fill="#c8453b"/><circle class="bulb" cx="64" cy="13.0" r="3.4" fill="#f1dca4"/><circle class="bulb" cx="90" cy="17.0" r="3.4" fill="#7fd1a6"/><circle class="bulb" cx="116" cy="12.0" r="3.4" fill="#f1dca4"/><circle class="bulb" cx="142" cy="19.0" r="3.4" fill="#c8453b"/><circle class="bulb" cx="168" cy="11.0" r="3.4" fill="#f1dca4"/><circle class="bulb" cx="194" cy="18.0" r="3.4" fill="#7fd1a6"/><circle class="bulb" cx="220" cy="13.0" r="3.4" fill="#f1dca4"/><circle class="bulb" cx="246" cy="17.0" r="3.4" fill="#c8453b"/><circle class="bulb" cx="272" cy="12.0" r="3.4" fill="#f1dca4"/><circle class="bulb" cx="298" cy="19.0" r="3.4" fill="#7fd1a6"/><circle class="bulb" cx="324" cy="11.0" r="3.4" fill="#f1dca4"/><circle class="bulb" cx="350" cy="18.0" r="3.4" fill="#c8453b"/><circle class="bulb" cx="376" cy="13.0" r="3.4" fill="#f1dca4"/></svg></div>
+  <div class="sky" aria-hidden="true"><span class="moon"></span><svg viewBox="0 0 250 74">
+<path d="M58 40 L104 34 L150 30" stroke="#d8b46a" stroke-width="1" fill="none" opacity=".8"/>
+<g fill="#d8b46a"><path d="M8 40 Q6 58 26 60 L62 60 Q70 60 72 52 L70 40Z"/><path d="M2 64 Q10 68 24 66 L74 66 Q80 66 82 60" stroke="#d8b46a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M28 40 L26 24 Q34 16 42 24 L44 40Z"/><circle cx="35" cy="20" r="6"/><path d="M30 16 Q36 4 46 10 L40 15Z"/><circle cx="47" cy="10" r="2.4" fill="#fff8e3"/>
+<path d="M44 30 L54 36" stroke="#d8b46a" stroke-width="2.4" stroke-linecap="round"/></g>
+<g transform="translate(100,14)" fill="#d8b46a">
+<ellipse cx="14" cy="20" rx="13" ry="6"/>
+<path d="M24 17 L31 6 L35 7 L29 19Z"/><ellipse cx="35" cy="6" rx="5" ry="3.2"/>
+<path d="M33 3 L30 -6 M30 -2 L26 -5 M31 -4 L34 -8 M36 3 L37 -6 M37 -2 L41 -5" stroke="#d8b46a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+<path d="M5 24 L1 34 M9 25 L11 34 M19 25 L24 33 M23 23 L29 30" stroke="#d8b46a" stroke-width="2" stroke-linecap="round"/>
+<path d="M1 18 L-5 15" stroke="#d8b46a" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(150,14)" fill="#d8b46a">
+<ellipse cx="14" cy="20" rx="13" ry="6"/>
+<path d="M24 17 L31 6 L35 7 L29 19Z"/><ellipse cx="35" cy="6" rx="5" ry="3.2"/>
+<path d="M33 3 L30 -6 M30 -2 L26 -5 M31 -4 L34 -8 M36 3 L37 -6 M37 -2 L41 -5" stroke="#d8b46a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+<path d="M5 24 L1 34 M9 25 L11 34 M19 25 L24 33 M23 23 L29 30" stroke="#d8b46a" stroke-width="2" stroke-linecap="round"/>
+<path d="M1 18 L-5 15" stroke="#d8b46a" stroke-width="2" stroke-linecap="round"/></g>
+<g fill="#fff8e3" opacity=".9"><circle cx="196" cy="10" r="1.2"/><circle cx="214" cy="26" r="1"/><circle cx="232" cy="12" r="1.4"/><circle cx="90" cy="8" r="1"/></g>
+</svg></div>
+  <div class="mx"><span class="xfont">Merry Christmas</span><span class="ln"></span></div>
+  <span class="xmas">2026 CHRISTMAS · 단지안내</span>
   <h1>경기광주 탄벌지구<br><em>572세대 전 세대 84타입</em></h1>
   <p>지하 2층 ~ 지상 최고 29층, 6개동. 2029년 11월 입주 예정 새 아파트.</p>
   <a class="gtxpill" href="#gtxd">🚄 GTX-D, 제5차 국가철도망 구축계획(안) 반영 <b>자세히 →</b></a>
@@ -406,7 +464,8 @@ table.ov{width:100%;border-collapse:collapse;margin-top:16px;font-size:14.5px}
   <p class="src">※ 발코니 확장·유상옵션 별도. 중도금 무이자는 변경된 계약조건 기준이며 상담 시 정확히 안내. 잔금 35%는 입주 시 납부.</p>
 </div></section>
 
-<section class="final" id="consult"><div class="wrap">
+<section class="final" id="consult"><div class="flakes" id="flakes2" aria-hidden="true"></div><div class="wrap">
+  <div class="xcard"><span class="xfont">Merry Christmas &amp; Happy New Home</span><small>올 겨울, 새 보금자리 상담을 시작해 보세요</small></div>
   <span class="ey" style="color:var(--acc2)">CONSULT</span>
   <h2>분양가·평면·동호수<br>1:1 상담 신청</h2>
   <p class="lead">남겨주시면 담당 상담사가 직접 연락드립니다.</p>
@@ -428,6 +487,7 @@ table.ov{width:100%;border-collapse:collapse;margin-top:16px;font-size:14.5px}
   </form>
   <div class="done"><div class="ck">✓</div><b>상담 신청이 접수되었습니다</b><p>빠른 시간 안에 연락드리겠습니다.</p></div>
 </div>
+<svg class="pines" viewBox="0 0 400 64" preserveAspectRatio="none" aria-hidden="true"><rect y="58" width="400" height="6" fill="#f4f1ea" opacity=".9"/><path d="M-6 64 L8 28 L22 64Z" fill="#0b2018" stroke="#d8b46a" stroke-width=".8" opacity=".95"/><circle cx="8" cy="25" r="1.8" fill="#f1dca4"/><path d="M28 64 L42 36 L56 64Z" fill="#0b2018" stroke="#d8b46a" stroke-width=".8" opacity=".95"/><circle cx="42" cy="33" r="1.8" fill="#f1dca4"/><path d="M62 64 L76 44 L90 64Z" fill="#0b2018" stroke="#d8b46a" stroke-width=".8" opacity=".95"/><circle cx="76" cy="41" r="1.8" fill="#f1dca4"/><path d="M96 64 L110 28 L124 64Z" fill="#0b2018" stroke="#d8b46a" stroke-width=".8" opacity=".95"/><circle cx="110" cy="25" r="1.8" fill="#f1dca4"/><path d="M130 64 L144 36 L158 64Z" fill="#0b2018" stroke="#d8b46a" stroke-width=".8" opacity=".95"/><circle cx="144" cy="33" r="1.8" fill="#f1dca4"/><path d="M164 64 L178 44 L192 64Z" fill="#0b2018" stroke="#d8b46a" stroke-width=".8" opacity=".95"/><circle cx="178" cy="41" r="1.8" fill="#f1dca4"/><path d="M198 64 L212 28 L226 64Z" fill="#0b2018" stroke="#d8b46a" stroke-width=".8" opacity=".95"/><circle cx="212" cy="25" r="1.8" fill="#f1dca4"/><path d="M232 64 L246 36 L260 64Z" fill="#0b2018" stroke="#d8b46a" stroke-width=".8" opacity=".95"/><circle cx="246" cy="33" r="1.8" fill="#f1dca4"/><path d="M266 64 L280 44 L294 64Z" fill="#0b2018" stroke="#d8b46a" stroke-width=".8" opacity=".95"/><circle cx="280" cy="41" r="1.8" fill="#f1dca4"/><path d="M300 64 L314 28 L328 64Z" fill="#0b2018" stroke="#d8b46a" stroke-width=".8" opacity=".95"/><circle cx="314" cy="25" r="1.8" fill="#f1dca4"/><path d="M334 64 L348 36 L362 64Z" fill="#0b2018" stroke="#d8b46a" stroke-width=".8" opacity=".95"/><circle cx="348" cy="33" r="1.8" fill="#f1dca4"/><path d="M368 64 L382 44 L396 64Z" fill="#0b2018" stroke="#d8b46a" stroke-width=".8" opacity=".95"/><circle cx="382" cy="41" r="1.8" fill="#f1dca4"/></svg>
 </div></section>
 
 <footer><div class="wrap">
@@ -488,6 +548,13 @@ document.querySelectorAll("form.lead").forEach(f=>{
     f.style.display="none";f.parentNode.querySelector(".done").style.display="block";
   });
 });
+</script>
+<script>
+(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+["flakes","flakes2"].forEach(function(id,k){var b=document.getElementById(id);if(!b)return;var n=k?22:34;
+for(var i=0;i<n;i++){var f=document.createElement("i"),z=1.5+Math.random()*3.5;f.style.width=f.style.height=z+"px";f.style.left=Math.random()*100+"%";
+f.style.opacity=(.35+Math.random()*.6).toFixed(2);f.style.setProperty("--dx",(Math.random()*60-30).toFixed(0)+"px");
+f.style.animationDuration=(7+Math.random()*9).toFixed(1)+"s";f.style.animationDelay=(-Math.random()*14).toFixed(1)+"s";b.appendChild(f);}});})();
 </script>
 </body>
 </html>
