@@ -126,6 +126,7 @@ footer{background:#0f2a20;color:#9fb3a7;font-size:12px;line-height:1.75;padding:
 footer .tel{font-size:15px;color:#fff;margin-bottom:8px}
 footer .tel a{font-weight:800;text-decoration:none;color:var(--acc2)}
 footer p{margin-top:8px}
+.bar{transform:translateY(110%);transition:transform .35s ease}.bar.on{transform:none}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.06)}
 .bar .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr 1.6fr;gap:8px}
 .bar a{display:flex;align-items:center;justify-content:center;height:54px;border-radius:12px;font-weight:900;font-size:16px;text-decoration:none}
@@ -515,6 +516,7 @@ tabs.forEach(a=>{const s=document.querySelector(a.getAttribute("href"));s&&io.ob
 </script>
 <script>
 const CFG={EP:"https://script.google.com/macros/s/AKfycbxWzAwM7iIVnSmjOpAm5roO4OpLE_RKDX-rBACcwdmNBoXsg8YnDLuXwXFx-otNaL97pQ/exec",SITE:"[시몬의 그물] 제일풍경채 광주포에듀",SHOW:"1688-7038",DIAL:"1688-7038"};
+const T0=Date.now(),MIN_SEC=5;
 const GADS_LEAD="AW-18620075631/8OUDCIfn48cdEO-c365F",GADS_TEL="AW-18620075631/YtBGCIrn48cdEO-c365F";
 const q0=location.search;try{if(q0.length>1)sessionStorage.setItem("lp_params",q0)}catch(e){}
 function P(){let q=q0;try{q=sessionStorage.getItem("lp_params")||q}catch(e){}return new URLSearchParams(q)}
@@ -538,11 +540,13 @@ function via(){const p=P();if(p.get("fbclid")||/facebook|instagram/i.test(docume
   if(p.get("utm_source"))return p.get("utm_source");
   try{const r=document.referrer&&new URL(document.referrer).hostname;if(r&&r!==location.hostname)return r.replace(/^www\./,"");}catch(e){}
   return "직접접속";}
+const BAR=document.querySelector(".bar");function barOn(){if(BAR&&(scrollY>350||Date.now()-T0>8000))BAR.classList.add("on")}addEventListener("scroll",barOn,{passive:true});setTimeout(barOn,8100);
 document.querySelectorAll(".js-tel").forEach(a=>a.addEventListener("click",()=>{
   if(Date.now()-lastCall<3000)return;lastCall=Date.now();
   const d=device();
-  if(d!=="PC"&&d!=="봇")post({event:"call_click",phone_shown:CFG.SHOW,phone_dial:CFG.DIAL,where:(a.dataset.w||"")+" · "+d+" · 유입: "+via()+" · 통화여부 미확인"});
-  if(window.gtag){try{gtag("event","conversion",{send_to:GADS_TEL});}catch(e){}}
+  const sec=Math.round((Date.now()-T0)/1000),miss=sec<MIN_SEC;
+  if(d!=="PC"&&d!=="봇")post({event:"call_click",phone_shown:CFG.SHOW,phone_dial:CFG.DIAL,where:(a.dataset.w||"")+" · "+d+" · 유입: "+via()+" · 접속 "+sec+"초 후 클릭"+(miss?" · 오클릭 의심(전환 미집계)":"")+" · 통화여부 미확인"});
+  if(window.gtag&&!miss){try{gtag("event","conversion",{send_to:GADS_TEL});}catch(e){}}
 }));
 document.querySelectorAll("form.lead").forEach(f=>{
   const m=f.querySelector(".msg"),sb=f.querySelector(".submit");
