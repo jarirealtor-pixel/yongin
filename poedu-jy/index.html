@@ -528,9 +528,20 @@ function post(data){
   if(!(navigator.sendBeacon&&navigator.sendBeacon(CFG.EP,b)))fetch(CFG.EP,{method:"POST",mode:"no-cors",keepalive:true,body:b});
 }
 let lastCall=0;
+// 기기 구분: PC에서는 전화가 걸리지 않으므로 슬랙 알림 제외, 휴대폰은 기기·유입을 위치 칸에 덧붙임
+function device(){const u=navigator.userAgent||"";
+  if(/bot|crawl|spider|facebookexternalhit|Google-|Lighthouse|HeadlessChrome/i.test(u))return "봇";
+  if(/iPhone|iPod/i.test(u))return "아이폰";if(/Android/i.test(u)&&/Mobile/i.test(u))return "안드로이드";
+  if(/iPad|Android/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return "태블릿";return "PC";}
+function via(){const p=P();if(p.get("fbclid")||/facebook|instagram/i.test(document.referrer))return "메타";
+  if(p.get("gclid")||p.get("gbraid")||p.get("wbraid"))return "구글광고";if(p.get("n_media")||p.get("n_keyword"))return "네이버광고";
+  if(p.get("utm_source"))return p.get("utm_source");
+  try{const r=document.referrer&&new URL(document.referrer).hostname;if(r&&r!==location.hostname)return r.replace(/^www\./,"");}catch(e){}
+  return "직접접속";}
 document.querySelectorAll(".js-tel").forEach(a=>a.addEventListener("click",()=>{
   if(Date.now()-lastCall<3000)return;lastCall=Date.now();
-  post({event:"call_click",phone_shown:CFG.SHOW,phone_dial:CFG.DIAL,where:a.dataset.w||""});
+  const d=device();
+  if(d!=="PC"&&d!=="봇")post({event:"call_click",phone_shown:CFG.SHOW,phone_dial:CFG.DIAL,where:(a.dataset.w||"")+" · "+d+" · 유입: "+via()+" · 통화여부 미확인"});
   if(window.gtag){try{gtag("event","conversion",{send_to:GADS_TEL});}catch(e){}}
 }));
 document.querySelectorAll("form.lead").forEach(f=>{
