@@ -139,7 +139,7 @@ document.querySelectorAll(".js-telno").forEach(function(a){ a.textContent = CONF
 document.querySelectorAll(".js-dpo").forEach(function(a){ a.textContent = /보호책임자명/.test(CONFIG.DPO) ? "제이에이치테크 대표" : CONFIG.DPO; });
 if(/0000-0000/.test(CONFIG.PHONE)){ document.querySelectorAll(".js-tel").forEach(function(a){ a.style.display="none"; }); }
 // 구글애즈 전환: 전화 버튼 클릭 (전환 액션 '전화클릭' 라벨을 넣으면 작동)
-var GADS_TEL_SEND_TO = ""; // 구글애즈 전환: 전화클릭
+var GADS_TEL_SEND_TO = "AW-18629103928/_zpACLKSmsodELiihrNF"; // 구글애즈 전환: 분당하이스트_전화클릭
 document.querySelectorAll(".js-tel").forEach(function(a){
   a.addEventListener("click", function(){
     if(GADS_TEL_SEND_TO && window.gtag){ try{ gtag("event","conversion",{send_to: GADS_TEL_SEND_TO}); }catch(e){} }
