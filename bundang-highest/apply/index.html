@@ -138,7 +138,8 @@ CONFIG.PHONE = A.PHONE; CONFIG.SITE = A.SITE;
 var TEL = CONFIG.PHONE.replace(/\D/g,"");
 document.querySelectorAll(".js-tel").forEach(function(a){ a.href = "tel:" + TEL; });
 document.querySelectorAll(".js-telno").forEach(function(a){ a.textContent = CONFIG.PHONE; });
-document.querySelectorAll(".js-dpo").forEach(function(a){ a.textContent = CONFIG.DPO; });
+document.querySelectorAll(".js-dpo").forEach(function(a){ a.textContent = /보호책임자명/.test(CONFIG.DPO) ? "제이에이치테크 대표" : CONFIG.DPO; });
+if(/0000-0000/.test(CONFIG.PHONE)){ document.querySelectorAll(".js-tel").forEach(function(a){ a.style.display="none"; }); }
 // 구글애즈 전환: 전화 버튼 클릭 (전환 액션 '전화클릭' 라벨을 넣으면 작동)
 var GADS_TEL_SEND_TO = ""; // 구글애즈 전환: 전화클릭
 document.querySelectorAll(".js-tel").forEach(function(a){
@@ -191,7 +192,7 @@ $("lead").addEventListener("submit", function(e){
     if(window.fbq){ try{ fbq("track","Lead"); }catch(e){} }
     if(window.wcs){ try{ wcs.trans({type:"lead"}); }catch(e){} }
   }).catch(function(){
-    btn.disabled = false; btn.textContent = "무료 상담 신청하기"; show("전송에 실패했습니다. 전화(" + CONFIG.PHONE + ")로 문의해 주세요.");
+    btn.disabled = false; btn.textContent = "무료 상담 신청하기"; show("전송에 실패했습니다. 잠시 후 다시 시도해 주세요.");
   });
 });
 </script>

@@ -264,6 +264,8 @@ var camp = qs.get("utm_campaign") || "";
 try{ if(camp) sessionStorage.setItem("bdh_camp", camp); else camp = sessionStorage.getItem("bdh_camp") || ""; }catch(e){}
 var PHONE = PHONES[camp] || DEFAULT_PHONE;
 var TEL = PHONE.replace(/\D/g,"");
+var NOTEL = /0000-0000/.test(PHONE); // 번호 미확정 시 전화 요소 숨김
+if(NOTEL){ document.querySelectorAll(".js-tel").forEach(function(a){ a.style.display="none"; }); document.querySelectorAll(".hero .two,.bar-fix .in").forEach(function(g){ g.style.gridTemplateColumns="1fr"; }); }
 document.querySelectorAll(".js-telno").forEach(function(a){ a.textContent = PHONE; });
 document.querySelectorAll(".js-tel").forEach(function(a){
   a.href = "tel:" + TEL;
