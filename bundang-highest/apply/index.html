@@ -124,7 +124,7 @@ var CONFIG = {
   DEFAULT: { PHONE: "1533-9963", SITE: "[제이에이치테크] 더샵 분당하이스트" },
   DPO: "보호책임자명", // 개인정보 보호책임자
   INFO_URL: "https://jarirealtor-pixel.github.io/yongin/bundang-highest/",
-  GADS_SEND_TO: "" // 구글애즈 전환: 상담신청 (예: AW-XXXXXXXXXX/라벨)
+  GADS_SEND_TO: "AW-18629103928/M13lCKfLjsodELiihrNF" // 구글애즈 전환: 리드 양식 제출(상담신청)
 };
 var $ = function(id){ return document.getElementById(id); };
 // 유입 파라미터 보관
@@ -186,7 +186,7 @@ $("lead").addEventListener("submit", function(e){
   var btn = $("send"); btn.disabled = true; btn.textContent = "접수 중…";
   fetch(CONFIG.ENDPOINT, {method:"POST", mode:"no-cors", body: body}).then(function(){
     $("body").style.display = "none"; $("done").style.display = "block";
-    if(CONFIG.GADS_SEND_TO && window.gtag){ try{ gtag("set","user_data",{phone_number: "+82" + phone.slice(1)}); gtag("event","conversion",{send_to: CONFIG.GADS_SEND_TO}); }catch(e){} }
+    if(CONFIG.GADS_SEND_TO && window.gtag){ try{ gtag("set","user_data",{phone_number: "+82" + phone.slice(1)}); gtag("event","conversion",{send_to: CONFIG.GADS_SEND_TO, value: 1.0, currency: "KRW"}); }catch(e){} }
     if(window.fbq){ try{ fbq("track","Lead"); }catch(e){} }
     if(window.wcs){ try{ wcs.trans({type:"lead"}); }catch(e){} }
   }).catch(function(){
