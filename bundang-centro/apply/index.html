@@ -4,12 +4,14 @@
 <script>
 // 구글 태그 — 분당센트로 하위 계정 개설 후 AW- 번호만 넣으면 작동
 var GADS_ID = "";              // 예: "AW-1234567890"
+var CLARITY_ID = "";           // Microsoft Clarity 프로젝트 ID
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 if(GADS_ID){
   var s=document.createElement("script"); s.async=true; s.src="https://www.googletagmanager.com/gtag/js?id="+GADS_ID; document.head.appendChild(s);
   gtag('js', new Date()); gtag('config', GADS_ID, {allow_enhanced_conversions: true});
 }
+if(CLARITY_ID){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",CLARITY_ID);}
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

@@ -4,13 +4,16 @@
 <script>
 // 구글 태그 — 제이에이치테크 분당센트로 하위 계정 개설 후 AW- 번호와 전환 라벨만 넣으면 작동
 var GADS_ID = "";              // 예: "AW-1234567890"
-var GADS_TEL_SEND_TO = "";     // 예: "AW-1234567890/xxxxxx" (분당센트로_전화클릭)
+var GADS_TEL_SEND_TO = "";     // 예: "AW-1234567890/xxxxxx" (분당센트로_전화클릭, 보조 전환)
+var GADS_SEND_TO = "";         // 예: "AW-1234567890/yyyyyy" (분당센트로_상담신청, 기본 전환)
+var CLARITY_ID = "";           // Microsoft Clarity 프로젝트 ID (방문자 행동 녹화·히트맵)
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 if(GADS_ID){
   var s=document.createElement("script"); s.async=true; s.src="https://www.googletagmanager.com/gtag/js?id="+GADS_ID; document.head.appendChild(s);
   gtag('js', new Date()); gtag('config', GADS_ID, {allow_enhanced_conversions: true});
 }
+if(CLARITY_ID){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",CLARITY_ID);}
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -62,6 +65,25 @@ h2 em{font-style:normal;color:var(--gold)}
 .key span{display:block;font-size:11.5px;color:#c3cbda;margin-top:2px;line-height:1.3}
 .key.x b:after{content:" ✕";color:#ff8f80}
 .hero .two{display:grid;grid-template-columns:1.6fr 1fr;gap:8px;margin-top:16px}.hero .two .btn{font-size:16px;padding:15px 8px}
+.qf{background:#fff;color:var(--ink);border-radius:16px;padding:16px 14px;margin-top:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.qf h3{font-size:17px;font-weight:800;color:var(--navy)}
+.qf h3 small{display:block;font-size:12.5px;font-weight:600;color:var(--muted)}
+.qf .row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.qf input[type=text],.qf input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #cfd3da;border-radius:10px;color:var(--ink);background:#fff}
+.qf input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.qf .pk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.qf .pk button{font:inherit;font-size:14px;font-weight:700;padding:9px 0;border-radius:9px;border:1px solid #cfd3da;background:#fff;color:var(--ink);cursor:pointer}
+.qf .pk button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.qf .ag{display:flex;gap:7px;align-items:flex-start;font-size:11.5px;color:#555;margin-top:9px;line-height:1.45}
+.qf .ag input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:var(--navy)}
+.qf .sb{margin-top:10px;width:100%;font:inherit;font-weight:800;font-size:17px;border:0;border-radius:11px;padding:14px;background:var(--gold);color:#fff;cursor:pointer}
+.qf .sb:disabled{opacity:.6}
+.qf .er{display:none;color:var(--red);font-size:13px;font-weight:700;text-align:center;margin-top:8px}
+.qf .ok{display:none;text-align:center;padding:6px 0}
+.qf .ok b{display:block;font-size:18px;color:var(--navy)}
+.qf .ok p{font-size:13.5px;color:var(--muted)}
+.qf .tl2{display:block;text-align:center;font-size:13.5px;font-weight:700;color:var(--navy2);margin-top:10px;text-decoration:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .hero .fine{font-size:10.5px;color:#909bb0;margin-top:10px;line-height:1.45}
 
 /* 비교 */
@@ -160,7 +182,7 @@ footer b{color:#d2d9e6}footer a{color:#909bb0}
 <body>
 
 <!-- 1. 첫 화면 -->
-<section class="hero">
+<section class="hero" id="top">
   <div class="wrap">
     <span class="live"><i></i>78·84타입 선착순 분양 진행 중</span>
     <div class="nm">더샵 분당센트로 · 성남시 분당구 구미동 · 647세대</div>
@@ -174,10 +196,22 @@ footer b{color:#d2d9e6}footer a{color:#909bb0}
       <div class="key x"><b>실거주 의무</b><span>전·월세 가능</span></div>
       <div class="key"><b>1,000만원</b><span>계약 시 납부<br>(계약금 1차)</span></div>
     </div>
-    <div class="two">
-      <a class="btn gold js-go" href="apply/">남은 세대·분양가 받기</a>
-      <a class="btn line js-tel" href="tel:">📞 전화</a>
-    </div>
+    <form class="qf" id="qf" novalidate>
+      <div id="qfb">
+        <h3>남은 세대·층별 분양가 받기<small>이름·연락처만 남기면 담당자가 바로 연락드림 · 무료</small></h3>
+        <div class="row">
+          <input type="text" id="qnm" autocomplete="name" maxlength="20" placeholder="이름">
+          <input type="tel" id="qph" inputmode="numeric" autocomplete="tel" maxlength="20" placeholder="010-0000-0000">
+        </div>
+        <div class="pk" id="qty"><button type="button" class="on">84타입</button><button type="button">78타입</button><button type="button">미정</button></div>
+        <input type="text" id="qweb" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="ag"><input type="checkbox" id="qok"><span>개인정보 수집·이용 동의(필수) — 이름·연락처·관심 타입 / 분양 상담 목적 / 상담 종료 후 6개월 보관 <a href="https://jarirealtor-pixel.github.io/yongin/privacy-jhtech.html" target="_blank" rel="noopener">처리방침</a></span></label>
+        <button class="sb" id="qsb" type="submit">무료로 받아보기</button>
+        <p class="er" id="qer"></p>
+        <a class="tl2 js-tel" href="tel:">📞 바로 전화 상담 <span class="js-telno"></span></a>
+      </div>
+      <div class="ok" id="qdone"><b>✓ 신청이 접수됐습니다</b><p>곧 연락드리겠습니다. 급하시면 전화 주세요.</p><a class="tl2 js-tel" href="tel:">📞 지금 전화하기</a></div>
+    </form>
     <p class="fine">분양가는 층별 공급금액 기준(발코니 확장비 별도)이며 남은 세대는 수시로 바뀜. 향후 가격 상승을 보장하지 않음.</p>
   </div>
 </section>
@@ -379,7 +413,7 @@ footer b{color:#d2d9e6}footer a{color:#909bb0}
 
 <div class="bar-fix"><div class="in">
   <a class="call js-tel" href="tel:">📞 전화</a>
-  <a class="go js-go" href="apply/">남은 세대 상담</a>
+  <a class="go" href="#top" id="gotop">남은 세대 받기</a>
 </div></div>
 
 <script>
@@ -407,6 +441,44 @@ document.querySelectorAll(".js-go").forEach(function(a){
   if(a.dataset.type) q.set("type", a.dataset.type);
   a.href = LANDING + "?" + q.toString();
 });
+// 첫 화면 바로 신청 — 신청 페이지와 같은 접수처
+var ENDPOINT = "https://script.google.com/macros/s/AKfycbzKocMiRJntwbsuX8qxq4q6lZukdQ6leeNuENzu4oO3HAmFWGifhYqOYVdAiwXX0Sxb/exec";
+var SITES = { bdc_hyunhee: "[제이에이치테크·현희] 더샵 분당센트로", bdc_minhwa: "[제이에이치테크·민화] 더샵 분당센트로" };
+var SITE = SITES[camp] || "[제이에이치테크] 더샵 분당센트로";
+var P0 = new URLSearchParams(location.search.slice(1));
+try{ if(location.search) sessionStorage.setItem("bdc_qs", location.search); else P0 = new URLSearchParams((sessionStorage.getItem("bdc_qs")||"").slice(1)); }catch(e){}
+document.getElementById("qty").addEventListener("click", function(ev){
+  var b = ev.target.closest("button"); if(!b) return;
+  this.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x===b); });
+});
+document.getElementById("qph").addEventListener("input", function(){
+  var d = this.value.replace(/\D/g,""); if(/^820?1/.test(d)) d = "0" + d.replace(/^820?/,""); d = d.slice(0,11);
+  this.value = d.length<4 ? d : d.length<8 ? d.slice(0,3)+"-"+d.slice(3) : d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4);
+});
+document.getElementById("qf").addEventListener("submit", function(e){
+  e.preventDefault();
+  var er = document.getElementById("qer"); function show(t){ er.textContent = t; er.style.display = "block"; }
+  if(document.getElementById("qweb").value) return;
+  var name = document.getElementById("qnm").value.trim();
+  var phone = document.getElementById("qph").value.replace(/\D/g,"").replace(/^820?(?=1)/,"0");
+  if(!name) return show("이름을 입력해 주세요.");
+  if(!/^01[016789]\d{7,8}$/.test(phone)) return show("연락처를 정확히 입력해 주세요.");
+  if(!document.getElementById("qok").checked) return show("개인정보 수집·이용에 동의해 주세요.");
+  er.style.display = "none";
+  var t = document.querySelector("#qty .on"); t = t ? t.textContent.replace("타입","") : "";
+  var body = new URLSearchParams({
+    site: SITE, name: name, phone: phone, types: t, topic: "상담 신청(첫 화면)", memo: "연락 방법: 전화", agree: "동의",
+    n_keyword: P0.get("utm_term") || "", n_media: P0.get("utm_source") || "", n_ad_group: P0.get("utm_campaign") || "",
+    params: P0.toString(), referrer: document.referrer || "", page: location.origin + location.pathname
+  });
+  var btn = document.getElementById("qsb"); btn.disabled = true; btn.textContent = "접수 중…";
+  fetch(ENDPOINT, {method:"POST", mode:"no-cors", body: body}).then(function(){
+    document.getElementById("qfb").style.display = "none"; document.getElementById("qdone").style.display = "block";
+    if(GADS_ID && GADS_SEND_TO){ try{ gtag("set","user_data",{phone_number: "+82" + phone.slice(1)}); gtag("event","conversion",{send_to: GADS_SEND_TO, value: 1.0, currency: "KRW"}); }catch(e){} }
+    if(window.clarity){ try{ clarity("event","lead_submit"); }catch(e){} }
+  }).catch(function(){ btn.disabled = false; btn.textContent = "무료로 받아보기"; show("전송에 실패했습니다. 잠시 후 다시 시도해 주세요."); });
+});
+document.getElementById("gotop").addEventListener("click", function(e){ e.preventDefault(); window.scrollTo({top:0,behavior:"smooth"}); setTimeout(function(){ document.getElementById("qnm").focus(); }, 500); });
 // 층별 분양가 탭
 document.getElementById("tabs").addEventListener("click", function(ev){
   var b = ev.target.closest("button"); if(!b) return;
