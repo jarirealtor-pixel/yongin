@@ -100,10 +100,29 @@ footer{background:var(--ink0);color:#909bb0;font-size:12.5px;padding:28px 0 36px
 footer b{color:#d2d9e6}footer a{color:#909bb0}
 
 .bar-fix{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.06)}
-.bar-fix .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr 1.7fr;gap:8px}
+.bar-fix .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:6px}
 .bar-fix a{display:flex;align-items:center;justify-content:center;height:52px;border-radius:12px;font-weight:800;font-size:16px;text-decoration:none}
 .bar-fix .call{border:1.5px solid var(--navy);color:var(--navy)}
 .bar-fix .go{background:var(--gold);color:#fff}
+.bar-fix .sms{background:#fee500;color:#191919}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.qf{background:#fff;color:var(--ink);border-radius:16px;padding:16px 14px;margin-top:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.qf h3{font-size:17px;font-weight:800;color:var(--navy)}
+.qf h3 small{display:block;font-size:12.5px;font-weight:600;color:var(--muted)}
+.qf .row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.qf input[type=text],.qf input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #cfd3da;border-radius:10px;color:var(--ink);background:#fff}
+.qf input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.qf .ag{display:flex;gap:7px;align-items:flex-start;font-size:11.5px;color:#555;margin-top:9px;line-height:1.45}
+.qf .ag input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:var(--navy)}
+.qf .sb{margin-top:10px;width:100%;font:inherit;font-weight:800;font-size:17px;border:0;border-radius:11px;padding:14px;background:var(--gold);color:#fff;cursor:pointer}
+.qf .sb:disabled{opacity:.6}
+.qf .er{display:none;color:#d23c3c;font-size:13px;font-weight:700;text-align:center;margin-top:8px}
+.qf .ok{display:none;text-align:center;padding:6px 0}
+.qf .ok b{display:block;font-size:18px;color:var(--navy)}
+.qf .ok p{font-size:13.5px;color:var(--muted)}
+.qf .cx{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.qf .cx a{display:flex;align-items:center;justify-content:center;height:46px;border-radius:10px;font-size:14.5px;font-weight:800;text-decoration:none;border:1.5px solid var(--navy);color:var(--navy)}
+.qf .cx a.sm{background:#fee500;border-color:#fee500;color:#191919}
 </style>
 </head>
 <body>
@@ -121,10 +140,21 @@ footer b{color:#d2d9e6}footer a{color:#909bb0}
       <div class="key"><b>실거주 의무</b><span>없음</span></div>
       <div class="key"><b>정자역</b><span>신분당선<br>수인분당선</span></div>
     </div>
-    <div class="two">
-      <a class="btn gold js-go" href="apply/">남은 동호수 확인</a>
-      <a class="btn line js-tel" href="tel:">📞 전화</a>
-    </div>
+    <form class="qf" id="qf" novalidate>
+      <div id="qfb">
+        <h3>남은 동호수·층별 분양가 받기<small>이름·연락처만 남기면 담당자가 바로 연락드림 · 무료</small></h3>
+        <div class="row">
+          <input type="text" id="qnm" autocomplete="name" maxlength="20" placeholder="이름">
+          <input type="tel" id="qph" inputmode="numeric" autocomplete="tel" maxlength="20" placeholder="010-0000-0000">
+        </div>
+        <input type="text" id="qweb" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="ag"><input type="checkbox" id="qok"><span>개인정보 수집·이용 동의(필수) — 이름·연락처 / 분양 상담 목적 / 상담 종료 후 6개월 보관 <a href="https://jarirealtor-pixel.github.io/yongin/privacy-jhtech.html" target="_blank" rel="noopener">처리방침</a></span></label>
+        <button class="sb" id="qsb" type="submit">무료로 받아보기</button>
+        <p class="er" id="qer"></p>
+        <div class="cx"><a class="js-tel" href="tel:">📞 전화 상담</a><a class="sm js-sms" href="sms:01038930317">💬 문자 문의</a></div>
+      </div>
+      <div class="ok" id="qdone"><b>✓ 신청이 접수됐습니다</b><p>곧 연락드리겠습니다. 급하시면 전화나 문자 주세요.</p><div class="cx"><a class="js-tel" href="tel:">📞 전화하기</a><a class="sm js-sms" href="sms:01038930317">💬 문자 보내기</a></div></div>
+    </form>
     <p class="fine">분양가·조건은 2026.9 입주자 모집공고 기준이며, 남은 동호수는 수시로 바뀜. 향후 가격을 보장하지 않음.</p>
   </div>
 </section>
@@ -248,7 +278,8 @@ footer b{color:#d2d9e6}footer a{color:#909bb0}
 
 <div class="bar-fix"><div class="in">
   <a class="call js-tel" href="tel:">📞 전화</a>
-  <a class="go js-go" href="apply/">남은 동호수 상담</a>
+  <a class="sms js-sms" href="sms:01038930317">💬 문자</a>
+  <a class="go" href="#top" id="gotop">남은 동호수 받기</a>
 </div></div>
 
 <script>
@@ -264,7 +295,6 @@ try{ if(camp) sessionStorage.setItem("bdh_camp", camp); else camp = sessionStora
 var PHONE = PHONES[camp] || DEFAULT_PHONE;
 var TEL = PHONE.replace(/\D/g,"");
 var NOTEL = /0000-0000/.test(PHONE); // 번호 미확정 시 전화 요소 숨김
-if(NOTEL){ document.querySelectorAll(".js-tel").forEach(function(a){ a.style.display="none"; }); document.querySelectorAll(".hero .two,.bar-fix .in").forEach(function(g){ g.style.gridTemplateColumns="1fr"; }); }
 document.querySelectorAll(".js-telno").forEach(function(a){ a.textContent = PHONE; });
 document.querySelectorAll(".js-tel").forEach(function(a){
   a.href = "tel:" + TEL;
@@ -279,6 +309,44 @@ document.querySelectorAll(".js-go").forEach(function(a){
   if(a.dataset.type) q.set("type", a.dataset.type);
   a.href = LANDING + "?" + q.toString();
 });
+// 첫 화면 바로 신청 — 신청 페이지와 같은 접수처
+var ENDPOINT = "https://script.google.com/macros/s/AKfycbzKocMiRJntwbsuX8qxq4q6lZukdQ6leeNuENzu4oO3HAmFWGifhYqOYVdAiwXX0Sxb/exec";
+var GADS_SEND_TO = "AW-18629103928/M13lCKfLjsodELiihrNF"; // 분당하이스트_상담신청 (기본 전환) — 신청 페이지와 같은 라벨
+var SITES = { bdh_hyunhee: "[제이에이치테크·현희] 더샵 분당하이스트", bdh_minhwa: "[제이에이치테크·민화] 더샵 분당하이스트" };
+var SITE = SITES[camp] || "[제이에이치테크] 더샵 분당하이스트";
+var P0 = new URLSearchParams(location.search.slice(1));
+try{ if(location.search) sessionStorage.setItem("bdh_qs", location.search); else P0 = new URLSearchParams((sessionStorage.getItem("bdh_qs")||"").slice(1)); }catch(e){}
+document.getElementById("qph").addEventListener("input", function(){
+  var d = this.value.replace(/\D/g,""); if(/^820?1/.test(d)) d = "0" + d.replace(/^820?/,""); d = d.slice(0,11);
+  this.value = d.length<4 ? d : d.length<8 ? d.slice(0,3)+"-"+d.slice(3) : d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4);
+});
+document.getElementById("qf").addEventListener("submit", function(e){
+  e.preventDefault();
+  var er = document.getElementById("qer"); function show(t){ er.textContent = t; er.style.display = "block"; }
+  if(document.getElementById("qweb").value) return;
+  var name = document.getElementById("qnm").value.trim();
+  var phone = document.getElementById("qph").value.replace(/\D/g,"").replace(/^820?(?=1)/,"0");
+  if(!name) return show("이름을 입력해 주세요.");
+  if(!/^01[016789]\d{7,8}$/.test(phone)) return show("연락처를 정확히 입력해 주세요.");
+  if(!document.getElementById("qok").checked) return show("개인정보 수집·이용에 동의해 주세요.");
+  er.style.display = "none";
+  var body = new URLSearchParams({
+    site: SITE, name: name, phone: phone, types: "84", topic: "상담 신청(첫 화면)", memo: "연락 방법: 전화", agree: "동의",
+    n_keyword: P0.get("utm_term") || "", n_media: P0.get("utm_source") || "", n_ad_group: P0.get("utm_campaign") || "",
+    params: P0.toString(), referrer: document.referrer || "", page: location.origin + location.pathname
+  });
+  var btn = document.getElementById("qsb"); btn.disabled = true; btn.textContent = "접수 중…";
+  fetch(ENDPOINT, {method:"POST", mode:"no-cors", body: body}).then(function(){
+    document.getElementById("qfb").style.display = "none"; document.getElementById("qdone").style.display = "block";
+    if(GADS_SEND_TO && window.gtag){ try{ gtag("set","user_data",{phone_number: "+82" + phone.slice(1)}); gtag("event","conversion",{send_to: GADS_SEND_TO, value: 1.0, currency: "KRW"}); }catch(e){} }
+  }).catch(function(){ btn.disabled = false; btn.textContent = "무료로 받아보기"; show("전송에 실패했습니다. 잠시 후 다시 시도해 주세요."); });
+});
+document.getElementById("gotop").addEventListener("click", function(e){ e.preventDefault(); window.scrollTo({top:0,behavior:"smooth"}); setTimeout(function(){ document.getElementById("qnm").focus(); }, 500); });
+// 문자 문의 버튼 — 분당하이스트 담당 휴대폰으로 문자 앱 열기 (내용 미리 채움)
+var SMS_NO = "01038930317";
+var SMS_BODY = "[분당하이스트] 84타입 남은 동호수·분양가 문의드립니다.";
+var SMS_HREF = "sms:" + SMS_NO + (/iPhone|iPad|iPod/i.test(navigator.userAgent) ? "&" : "?") + "body=" + encodeURIComponent(SMS_BODY);
+document.querySelectorAll(".js-sms").forEach(function(a){ a.href = SMS_HREF; });
 </script>
 </body>
 </html>
