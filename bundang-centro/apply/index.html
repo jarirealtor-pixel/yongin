@@ -151,7 +151,7 @@ var GADS_SMS_SEND_TO = ""; // 구글애즈 전환: 분당센트로_문자클릭 
 
 // 문자 문의 버튼 — 현희 휴대폰으로 문자 앱 열기 (내용 미리 채움)
 var SMS_NO = "01050018940";
-var SMS_BODY = "[분당센트로] 78·84타입 남은 세대·분양가 문의드립니다. (구글)";
+var SMS_BODY = "[분당센트로] 78·84타입 남은 세대·분양가 문의드립니다.";
 var SMS_HREF = "sms:" + SMS_NO + (/iPhone|iPad|iPod/i.test(navigator.userAgent) ? "&" : "?") + "body=" + encodeURIComponent(SMS_BODY);
 document.querySelectorAll(".js-sms").forEach(function(a){
   a.href = SMS_HREF;
