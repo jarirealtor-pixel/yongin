@@ -146,8 +146,8 @@ document.querySelectorAll(".js-telno").forEach(function(a){ a.textContent = CONF
 document.querySelectorAll(".js-dpo").forEach(function(a){ a.textContent = /보호책임자명/.test(CONFIG.DPO) ? "제이에이치테크 대표" : CONFIG.DPO; });
 if(/0000-0000/.test(CONFIG.PHONE)){ document.querySelectorAll(".js-tel").forEach(function(a){ a.style.display="none"; }); }
 // 구글애즈 전환: 전화 버튼 클릭 (전환 액션 '전화클릭' 라벨을 넣으면 작동)
-var GADS_TEL_SEND_TO = ""; // 구글애즈 전환: 분당센트로_전화클릭 (보조)
-var GADS_SMS_SEND_TO = ""; // 구글애즈 전환: 분당센트로_문자클릭 (보조)
+var GADS_TEL_SEND_TO = "AW-18651759982/OXmhCIfkzdMdEO6K7b1F"; // 분당센트로_전화클릭 (보조)
+var GADS_SMS_SEND_TO = "AW-18651759982/7qf0CIrkzdMdEO6K7b1F"; // 분당센트로_문자클릭 (보조)
 
 // 문자 문의 버튼 — 현희 휴대폰으로 문자 앱 열기 (내용 미리 채움)
 var SMS_NO = "01050018940";
